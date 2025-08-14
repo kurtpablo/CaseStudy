@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-villa-agency.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/owl.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+</head>
+<body>
+    <header class="header-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <a href="{{ url_for('index') }}" id="home" class="logo">
+                            <h1>Casa</h1>
+                        </a>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col-md-6 col-lg-5 d-none d-md-block">
+                <img src="{{ url_for('static', filename='assets/images/featured.jpg') }}" alt="login form" class="img-fluid" style="border-radius: 1rem 0 0 1rem; height: 100%;">
+            </div>
+            <div class="col-md-6 col-lg-5 d-flex align-items-center">
+                <div class="card" style="border-radius: 1rem;">
+                    <div class="card-body p-4 p-lg-5 text-black">
+                        <form action="{{ url_for('Login') }}" method="POST" id="login-form">
+                            <div class="d-flex align-items-center mb-3 pb-1">
+                                <span class="h1 fw-bold mb-0">Sign In</span>
+                            </div>
+                            <h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;"></h5>
+                            <div class="form-outline mb-4">
+                                <input type="email" id="email" class="form-control form-control-lg" name="email" />
+                                <label class="form-label" for="email">Email address</label>
+                            </div>
+                            <div class="form-outline mb-4">
+                                <input type="password" id="password" class="form-control form-control-lg" name="password" required />
+                                <label class="form-label" for="password">Password
+                                    <a href="forgot.html" class="float-right" style="text-align: end;">Forgot Password?</a>
+                                </label>
+                            </div>
+                            <div class="form-outline mb-4" class="form-control-lg">
+                                <div id="captcha-container"></div>
+                            </div>
+                            <div class="mb-5 pb-lg-2" style="text-align: center;">
+                                       <button class="btn-primary" style="display: inline-block; outline: 0; cursor: pointer; border-radius: 6px; border: 2px solid #ff4742; color: #ff4742; background: #FFFFFF; padding: 8px; box-shadow: rgba(0, 0, 0, 0) 0px 2px 4px 0px, rgba(0, 0, 0, 0.05) 0px 1px 1.5px 0px; font-weight: 600; font-size: 16px; height: 42px; width: 130px;" onmouseover="this.style.backgroundColor='#ff4742'; this.style.color='#FFFFFF';" onmouseout="this.style.backgroundColor='#FFFFFF'; this.style.color='#ff4742';" type="submit" value="Login"><a href="{{ url_for('Logged_index') }}" style="color: black;">Log in</a></button>
+                                       <p style="color: red;">{{ text }}</p> </div>
+                            <div class="mb-5 pb-lg-2" style="text-align: center;">
+                                Don't have an account? <a href="{{ url_for('Reg') }}" id="Reg">Create One</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='assets/js/login.js') }}"></script>
+
+    <script>
+
+    function submitForm() {
+    var form = document.getElementById('login-form');
+    var formData = new FormData(form);
+
+    // Perform AJAX request to submit the form
+    fetch('{{ url_for("Login") }}', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success === "tenant") {
+            Swal.fire({
+                icon: 'success',
+                title: 'Login Successful!',
+                text: 'Login Successful, your account has been approved.',
+                showConfirmButton: false,
+                timer: 2000 // Adjust the timer as needed
+            }).then(() => {
+                // Redirect to the dashboard or homepage after successful login
+                window.location.href = '{{ url_for("Logged_index") }}'; // Change this to the appropriate page
+            });
+        }else if (data.success === "owner") {
+            Swal.fire({
+                icon: 'success',
+                title: 'Login Successful!',
+                text: 'Login Successful, your account has been approved.',
+                showConfirmButton: false,
+                timer: 2000 // Adjust the timer as needed
+            }).then(() => {
+                // Redirect to the dashboard or homepage after successful login
+                window.location.href = '{{ url_for("owner_index") }}'; // Change this to the appropriate page
+            });
+        }else if (data.success === "pending") {
+            console.log("Account is pending.");
+            Swal.fire({
+                 icon: 'info',
+                 title: 'Account Pending',
+                 text: 'Your account is still pending approval.',
+                 confirmButtonText: 'OK'
+            });
+        } else if (data.success === "declined") {
+            console.log("Account is declined.");
+            Swal.fire({
+                icon: 'error',
+                title: 'Account Declined',
+                text: 'Login Failed, your account has been declined',
+                confirmButtonText: 'OK'
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Error during form submission:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'An error occurred. Please try again later.',
+            confirmButtonText: 'OK'
+        });
+    });
+}
+
+
+    // Attach the submitForm function to the form's submit event
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+    event.preventDefault(); // Prevent the default form submission
+    submitForm(); // Call the custom form submission logic
+    });
+</script>
+
+
+    </script>
+</body>
+</html>

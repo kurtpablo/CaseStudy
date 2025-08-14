@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <title>Villa Agency - Real Estate HTML5 Template</title>
+
+    <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-villa-agency.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/owl.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
+<!--
+
+TemplateMo 591 villa agency
+
+https://templatemo.com/tm-591-villa-agency
+
+-->
+  </head>
+
+<body>
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                        <a href="{{ url_for('owner_index') }}" id="logo" class="logo">
+                            <h1>Casa</h1>
+                        </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+
+                     <ul class="nav">
+                            <li><a href="{{ url_for('owner_index') }}"  id="home">Home</a></li>
+                            <li><a href="{{ url_for('owner_apart') }}" class="active" id="apartment">Apartment</a></li>
+                            <li><a href="{{ url_for('owner_apartdts') }}" id="details">My Apartment</a></li>
+                            <li><a href="{{ url_for('owner_contact') }}" id="contact">Contact Us</a></li>
+                            <li><a href="{{ url_for('owchat') }}"  id="msg">Messages</a></li>
+                            <li><a href="{{ url_for('owner_profile') }}" id="login"><i class="fa fa-circle-user" style="font-size: 20px;"></i>{{fullname}}</a></li>
+                        </ul>
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h3>Apartments</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-page section">
+    <div class="container">
+      <div class="row">
+          <form id="filterForm">
+            <label for="minBedroom">Minimum Bedrooms:</label>
+            <input type="number" id="minBedroom" name="min_bedroom" min="0">
+
+            <label for="minBathroom">Minimum Bathrooms:</label>
+            <input type="number" id="minBathroom" name="min_bathroom" min="0">
+
+            <label for="minSlots">Minimum Slots:</label>
+            <input type="number" id="minSlots" name="min_slots" min="0">
+
+            <button type="button" onclick="getData()">Get Data</button>
+          </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="section best-deal">
+    <div id="cardContainer"></div>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="col-lg-12">
+        <p>Copyright © 2048 Villa Agency Co., Ltd. All rights reserved. 
+        
+        Design: <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script>
+    // Function to create a card
+    function createCard(data) {
+        const card = document.createElement('div');
+        card.classList.add('div');
+        card.innerHTML = `
+        <div class="section properties">
+          <div class="container">
+            <div class="col-lg-4">
+                <div class="section-heading">
+                  <h6 style="text-transform: uppercase; font-size: 30px" >| ${data.apart_name}</h6>
+                </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="container_content">
+                  <div class="tab-content" id="home">
+                    <div class="tab-pane fade show active" id="a" role="tabpanel" aria-labelledby="appartment-tab">
+                      <div class="row">
+                        <div class="col-lg-3">
+                          <div class="info-table">
+                            <ul>
+                              <li><h4>Apartment Details</h4></li>
+                              <li>Bedrooms: <span>${data.apart_bedroom}</span></li>
+                              <li>Bathrooms: <span>${data.apart_bathroom}</span></li>
+                              <li>Area: <span>${data.apart_area}</span></li>
+                              <li>Slots: <span>${data.apart_slot}</span></li>
+                            </ul>
+                          </div>
+                         </div>
+                        <div class="col-lg-6">
+                          <a href="property-details.html"><img src="{{ url_for('static', filename='assets/images/') }}${data.apart_img}" width="400" height="400" style="border:0;" width="50%" height="50px" frameborder="0" style="border:0; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);" allowfullscreen=""></a>
+                        </div>
+                        <div class="col-lg-3">
+                          <h3 style="text-transform: uppercase">Location</h3>
+                          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18292.694735854944!2d120.95392814211853!3d15.453992792362277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x339728a28ec550ad%3A0xaa3d1730b123812c!2sSumacab%20Este%2C%20Nueva%20Ecija!5e0!3m2!1sen!2sph!4v1699712520493!5m2!1sen!2sph" width="300" height="300" style="border:0;"  loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="50%" height="50px" frameborder="0" style="border:0; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);" allowfullscreen=""></iframe>
+                          <h5 style="text-transform: uppercase"><a>${data.apart_loc}</a></h5>
+                          <div><label></label></div>
+                          <div class="main-button" style="text-align: center">
+                          </div>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div><label></label></div>
+        <div><label></label></div>
+        `;
+        return card;
+      }
+
+     function renderCards(data) {
+            const cardContainer = document.getElementById('cardContainer');
+            cardContainer.innerHTML = "";
+
+            data.forEach(data => {
+                const card = createCard(data);
+                cardContainer.appendChild(card);
+            });
+        }
+
+        function getData() {
+            const form = document.getElementById("filterForm");
+            const formData = new FormData(form);
+
+            fetch(`/get_data?${new URLSearchParams(formData).toString()}`)
+                .then(response => response.json())
+                .then(data => renderCards(data))
+                .catch(error => console.error('Error fetching data:', error));
+        }
+
+        window.onload = getData;
+  </script>
+
+    <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/isotope.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/owl-carousel.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/counter.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+
+  </body>
+</html>

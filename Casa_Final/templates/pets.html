@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets</title>
+</head>
+<body>
+<div id = "table-container">
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in img %}
+                <td>{{ row[0] }}</td>
+                <td>
+                    <img src="{{ url_for('static', filename='assets' + row[1]) }}"
+                         alt="{{ row[0] }}'s picture"
+                         height="100">
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<script>
+    console.log("JavaScript loaded successfully."); // Check if this message appears in the browser console
+</script>
+
+<script>
+    // Function to show SweetAlert notification
+    function showSuccessAlert() {
+        Swal.fire({
+            icon: 'success',
+            title: 'Submission Successful!',
+            text: 'Your pet information has been submitted.',
+            showConfirmButton: false,
+            timer: 2000 // Adjust the timer as needed
+        }).then(() => {
+            // Reset the form after displaying the success message
+            document.getElementById("pet_info_form").reset();
+        });
+    }
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let form = document.querySelector('form[action="/submit"]');
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            try {
+                // Fetch form data
+                let formData = new FormData(form);
+
+                // Send form data via fetch API
+                let response = await fetch('/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok.');
+                }
+
+                let data = await response.json();
+
+                // Fetch and update the table data after submission
+                let tableResponse = await fetch('/pets');  // Assumes '/pets' route returns updated table data
+                let tableHtml = await tableResponse.text();
+
+                // Get the existing table container
+                let tableContainer = document.querySelector('#table-container table tbody');
+
+                // Update the table with the new HTML
+                tableContainer.innerHTML = tableHtml;
+
+                showSuccessAlert(); // Trigger SweetAlert after updating the table
+            } catch (error) {
+                console.error('There was a problem with the form submission:', error);
+            }
+        });
+    });
+</script>
+

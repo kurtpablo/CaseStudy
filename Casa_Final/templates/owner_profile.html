@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <title>Villa Agency - Real Estate HTML5 Template</title>
+
+    <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-villa-agency.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/owl.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
+
+  </head>
+
+<body>
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                        <a href="{{ url_for('owner_index') }}" class="logo"><h1>Casa</h1></a>
+
+                  <ul class="nav">
+                      <li><a href="{{ url_for('owner_index') }}" id="home">Home</a></li>
+                      <li><a href="{{ url_for('owner_apart') }}" id="apartment">Apartment</a></li>
+                      <li><a href="{{ url_for('owner_apartdts') }}"  id="details">My Apartment</a></li>
+                      <li><a href="{{ url_for('owner_contact') }}"  id="contact">Contact Us</a></li>
+                       <li><a href="{{ url_for('owchat') }}"  id="msg">Messages</a></li>
+                      <li><a href="{{ url_for('logout') }}" id="profile" style="font-size: 20px; text-transform: uppercase;"><i class="fa fa-sign-out"></i>Sign Out</a></li>
+                  </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <span class="breadcrumb"><a href="#">Profile</a></span>
+          <h3>{{ fullname }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-page section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="section-heading">
+            <h6>| Personal Info</h6>
+            <!--h2>Get In Touch With Our Agents</h2-->
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="item phone">
+                <h5 style="text-align: center">Valid ID</h5>
+                <label>  </label>
+                <h6><img src="{{ url_for('static',filename = 'images/' + validID ) }}" width="300" height="300" style="border:0;" width="50%" height="50px" frameborder="0" style="border:0; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);" allowfullscreen=""></h6>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="item phone">
+                  <img src="{{ url_for('static', filename='assets/images/phone-icon.png') }}" alt="" style="max-width: 52px;">
+                  <h6>{{ contact }}<br><span>Phone Number</span></h6>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <div class="item email">
+                  <img src="{{ url_for('static', filename='assets/images/email-icon.png') }}" alt="" style="max-width: 52px;">
+                  <h6>{{ email }}<br><span>Business Email</span></h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <form id="contact-form" action="{{ url_for('owner_profile') }}" method="POST" enctype="multipart/form-data">
+            <div class="row">
+              <label style="font-size: 30px; text-transform: uppercase; text-align: center; font-weight: bold;">Update Profile</label>
+              <input type="hidden" name="pid" value="{{ pid }}">
+              <div class="col-lg-12">
+                <fieldset>
+                  <label >Full Name</label>
+                  <input type="name" name="fullname" placeholder="Your Name" value="{{ fullname }}" >
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label >Email Address</label>
+                  <input type="email" name="email" placeholder="Your E-mail" value="{{ email }}" >
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label >Password</label>
+                  <input type="password" name="password" placeholder="Change Password" value="{{ password }}" >
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label >Contact</label>
+                  <input type="text" name="contact" placeholder="Your Contact No." value="{{ contact }}" >
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                  <label >Valid ID</label>
+                  <input type="file" name="validID" accept=" .jpg, .jpeg" value="{{ validID }}" >
+              </div>
+              <div class="col-lg-12">
+                <fieldset style="text-align: center;">
+                  <button type="submit">Save Changes</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="col-lg-12">
+        <p>Copyright © 2048 Villa Agency Co., Ltd. All rights reserved.
+
+        Design: <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/isotope.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/owl-carousel.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/counter.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+  </body>
+</html>
